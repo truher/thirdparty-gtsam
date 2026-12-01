@@ -56,17 +56,19 @@ endif()
 #
 # FOR development
 #
-#fetchcontent_declare(
-#    gtsam
-#    SOURCE_DIR "${CMAKE_SOURCE_DIR}/../gtsam"
-#)
+fetchcontent_declare(
+    gtsam
+    # the gradle build makes a copy of the source, so
+    # SOURCE_DIR won't work, use URL instead.
+    URL "file://${CMAKE_SOURCE_DIR}/../gtsam"
+)
 #
 # my development version
 #
-fetchcontent_declare(
-    gtsam
-    GIT_REPOSITORY    https://github.com/truher/gtsam
-    GIT_TAG           14b6af5aad1b254dc71cb15dd714fb39d1125984
-)
+#fetchcontent_declare(
+#    gtsam
+#    GIT_REPOSITORY    https://github.com/truher/gtsam
+#    GIT_TAG           14b6af5aad1b254dc71cb15dd714fb39d1125984
+#)
 
 fetchcontent_makeavailable(gtsam)
