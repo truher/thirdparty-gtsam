@@ -51,7 +51,7 @@ endif()
 #fetchcontent_declare(
 #    gtsam
 #    GIT_REPOSITORY    https://github.com/borglab/gtsam
-#    GIT_TAG           60a875819f6986ff459e6fe40f66ac33b454c475
+#    GIT_TAG           71a25ca36c084cbad1f872e812d6d97fbadfdb05 # 4.3.0
 #)
 #
 # FOR development
