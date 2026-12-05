@@ -72,3 +72,11 @@ fetchcontent_declare(
 #)
 
 fetchcontent_makeavailable(gtsam)
+
+if(MSVC)
+  foreach(tgt IN ITEMS gtsam gtsam_unstable)
+    if(TARGET ${tgt})
+      set_target_properties(${tgt} PROPERTIES PREFIX "" IMPORT_PREFIX "")
+    endif()
+  endforeach()
+endif()
