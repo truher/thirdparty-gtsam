@@ -44,8 +44,9 @@ set(GTSAM_WITH_TBB OFF CACHE BOOL "" FORCE)
 if(CMAKE_CXX_COMPILER_ID STREQUAL GNU)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-use-after-free -Wno-error=maybe-uninitialized")
 endif()
+##########################
 #
-# THE REAL ONE
+# THE REAL ONE, uses the borglab source tree.
 #
 #fetchcontent_declare(
 #    gtsam
@@ -53,22 +54,25 @@ endif()
 #    GIT_TAG           71a25ca36c084cbad1f872e812d6d97fbadfdb05 # 4.3.0
 #)
 #
-# FOR development
+##########################
+#
+# FOR LOCAL DEVELOPMENT, where gtsam is checked out next to this project.
+#
+# fetchcontent_declare(
+#     gtsam
+#     # gradle makes a copy, so SOURCE_DIR won't work, use URL instead.
+#     URL "file://${CMAKE_SOURCE_DIR}/../gtsam"
+# )
+#
+##########################
+#
+# MY DEVELOPMENT VERSION, includes rolling shutter projection factors.
 #
 fetchcontent_declare(
-    gtsam
-    # the gradle build makes a copy of the source, so
-    # SOURCE_DIR won't work, use URL instead.
-    URL "file://${CMAKE_SOURCE_DIR}/../gtsam"
+   gtsam
+   GIT_REPOSITORY    https://github.com/truher/gtsam
+   GIT_TAG           c73b20e9fffb9bcb375875e3c7c9a4e2dec35056
 )
-#
-# my development version
-#
-#fetchcontent_declare(
-#    gtsam
-#    GIT_REPOSITORY    https://github.com/truher/gtsam
-#    GIT_TAG           14b6af5aad1b254dc71cb15dd714fb39d1125984
-#)
 
 fetchcontent_makeavailable(gtsam)
 
