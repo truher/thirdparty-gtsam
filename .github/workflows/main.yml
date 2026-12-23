@@ -123,6 +123,9 @@ jobs:
   combine:
     name: Combine
     needs: [build-docker, build-windows, build-mac]
+    # temporarily run even if macos can't get scheduled
+    # TODO: remove this!
+    if: always()
     runs-on: ${{ case(github.repository_owner == 'wpilibsuite', 'blacksmith-4vcpu-ubuntu-2404', 'ubuntu-24.04') }}
     steps:
       - uses: actions/checkout@v7
