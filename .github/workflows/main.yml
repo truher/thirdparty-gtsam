@@ -12,6 +12,9 @@ jobs:
     runs-on: ${{ case(github.repository_owner == 'wpilibsuite', 'blacksmith-2vcpu-ubuntu-2404', 'ubuntu-24.04') }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
       - uses: gradle/actions/wrapper-validation@v6
   build-docker:
     strategy:
@@ -34,6 +37,9 @@ jobs:
     container: ${{ matrix.container }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
       - uses: actions/setup-java@v6
         with:
           java-version: 17
@@ -70,6 +76,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           submodules: 'true'
       - uses: actions/setup-java@v6
         with:
@@ -95,6 +103,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           submodules: 'true'
       - uses: actions/setup-java@v6
         with:
