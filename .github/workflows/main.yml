@@ -141,5 +141,5 @@ jobs:
         working-directory: combiner
       - uses: actions/upload-artifact@v7
         with:
-          name: Maven
+          name: Maven-thirdparty-gtsam
           path: ~/releases
