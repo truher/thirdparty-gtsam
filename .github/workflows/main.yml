@@ -37,7 +37,8 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           java-version: 17
-          distribution: 'temurin'
+          # distribution: 'temurin'
+          distribution: 'oracle-openjdk'
       - name: Install Dependencies
         run: |
           sudo apt-get update -q
@@ -74,7 +75,8 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           java-version: 17
-          distribution: 'temurin'
+          # distribution: 'temurin'
+          distribution: 'oracle-openjdk'
       - uses: TheMrMilchmann/setup-msvc-dev@v4
         with:
           arch: ${{ matrix.tool-arch }}
@@ -99,7 +101,8 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           java-version: 17
-          distribution: 'temurin'
+          # distribution: 'temurin'
+          distribution: 'oracle-openjdk'
       - name: Build with Gradle
         run: ./gradlew publish -Pplatform=osx-universal
         env:
